@@ -93,7 +93,7 @@ node report\scripts\render_mermaid.mjs
 node report\scripts\screenshots.mjs http://localhost:5180/
 report\.venv\Scripts\python.exe report\scripts\crop_screenshots.py
 
-# 5. generated appendices (prompts, sample outputs, policy, project record)
+# 5. generated reference material (prompts, sample outputs, policy, project record)
 report\.venv\Scripts\python.exe report\scripts\gen_appendices.py
 
 # 6. Word document, converted to PDF with LibreOffice for page numbering

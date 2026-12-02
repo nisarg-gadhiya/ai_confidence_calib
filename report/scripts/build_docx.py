@@ -46,9 +46,10 @@ RUNNING = "Calibra: Step-Level Confidence Calibration for LLM Reasoning"
 FONT = "Times New Roman"
 MONO = "Consolas"
 BODY_PT = 12
-LINE = 1.2
+LINE = 1.0
 TEXT_WIDTH_CM = 16.0  # A4 21 cm - 2 x 2.5 cm
-MAX_FIG_H_CM = 19.0
+MAX_FIG_H_CM = 10.0
+MAX_FIG_W_CM = 14.5
 
 STUDENTS = [
     ("Aarya Pandey", "231071003"),
@@ -56,8 +57,8 @@ STUDENTS = [
     ("Diksha Dhanmane", "231081021"),
     ("Nisarg Gadhiya", "231080022"),
 ]
-GUIDE = "Prof. Sopan Kolte"
-HOD = "[Head of Department]"
+GUIDE = "Dr. Sopan Kolte"
+HOD = "Dr. V. B. Nikam"
 DEPARTMENT = "DEPARTMENT OF COMPUTER ENGINEERING AND INFORMATION TECHNOLOGY"
 INSTITUTE = "VEERMATA JIJABAI TECHNOLOGICAL INSTITUTE"
 INSTITUTE_LINES = [
@@ -921,7 +922,7 @@ class Builder:
             from PIL import Image
             with Image.open(path) as im:
                 w, h = im.size
-            width = TEXT_WIDTH_CM
+            width = MAX_FIG_W_CM
             if width * h / w > MAX_FIG_H_CM:
                 width = MAX_FIG_H_CM * w / h
             p = self.doc.add_paragraph()

@@ -9,10 +9,8 @@ Table: Abbreviations. {#tab:abbreviations}
 | AUROC | Area Under the Receiver Operating Characteristic curve |
 | CoT | Chain of Thought |
 | CORS | Cross-Origin Resource Sharing |
-| CSS | Cascading Style Sheets |
 | CVD | Colour-Vision Deficiency |
 | ECE | Expected Calibration Error |
-| HTML | HyperText Markup Language |
 | HTTP | HyperText Transfer Protocol |
 | JSON | JavaScript Object Notation |
 | LLM | Large Language Model |
@@ -22,13 +20,9 @@ Table: Abbreviations. {#tab:abbreviations}
 | QA | Question Answering |
 | RAG | Retrieval-Augmented Generation |
 | RQ | Research Question |
-| SDK | Software Development Kit |
 | SE | Semantic Entropy |
 | SMT | Satisfiability Modulo Theories |
 | UI | User Interface |
-| URL | Uniform Resource Locator |
-| UTC | Coordinated Universal Time |
-| UUID | Universally Unique Identifier |
 
 **Terms used throughout.**
 

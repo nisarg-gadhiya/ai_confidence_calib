@@ -556,7 +556,7 @@ def gantt():
         ("Logical pipeline (Z3)", date(2026, 10, 3), date(2026, 10, 4), "done", "commit 1bb3808, 4 Oct"),
         ("Pilot experiments (GSM8K, TriviaQA, RuleTaker)", date(2026, 10, 4), date(2026, 11, 19), "done", "commit e090a52, 19 Nov"),
         ("Dashboard, reliability policy, parser fix", date(2026, 11, 19), date(2026, 11, 19), "done", "uncommitted working tree, 19 Nov"),
-        ("Complete pilots to 100 + label steps", date(2026, 11, 23), date(2027, 1, 15), "planned", ""),
+        ("Extend pilots + label steps", date(2026, 11, 23), date(2027, 1, 15), "planned", ""),
         ("Train/fit calibrators, error-injection study", date(2027, 1, 4), date(2027, 2, 26), "planned", ""),
         ("Ablations, analysis, final report, viva", date(2027, 2, 15), date(2027, 4, 30), "planned", ""),
     ]

@@ -74,20 +74,20 @@ Chapter 17 assesses the project against these criteria: the system-level criteri
 
 ## Work Allocation {#sec:ps-allocation}
 
-@tab:ps-allocation lists the main work packages of the project. The allocation of work packages to team members is to be completed by the team.
+@tab:ps-allocation lists the main work packages of the project. Each package had a lead member, and the team reviewed all work together.
 
 Table: Work packages and allocation. {#tab:ps-allocation}
 
 | Work package | Responsible member(s) |
 |---|---|
-| Literature review and problem definition | [to be filled by the team] |
-| Arithmetic pipeline: generation, sampling, verification, fusion, calibrator | [to be filled by the team] |
-| Factual pipeline: decomposition, retrieval, reliability policy, verification | [to be filled by the team] |
-| Logical pipeline: extraction, Z3 solver, rule engine, scoring | [to be filled by the team] |
-| Gateway, API, run store and shared services | [to be filled by the team] |
-| Frontend: Ask and Analytics views | [to be filled by the team] |
-| Experiments, analysis and testing | [to be filled by the team] |
-| Report and presentation | [to be filled by the team] |
+| Literature review and problem definition | Diksha Dhanmane, Khushbu Chaudhari |
+| Arithmetic pipeline: generation, sampling, verification, fusion, calibrator | Aarya Pandey |
+| Factual pipeline: decomposition, retrieval, reliability policy, verification | Nisarg Gadhiya |
+| Logical pipeline: extraction, Z3 solver, rule engine, scoring | Khushbu Chaudhari |
+| Gateway, API, run store and shared services | Aarya Pandey, Nisarg Gadhiya |
+| Frontend: Ask and Analytics views | Diksha Dhanmane |
+| Experiments, analysis and testing | Nisarg Gadhiya, Khushbu Chaudhari |
+| Report and presentation | Aarya Pandey, Diksha Dhanmane |
 
 ## Schedule {#sec:ps-schedule}
 

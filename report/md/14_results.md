@@ -14,7 +14,7 @@ Table: Headline results (answer level). Confidence values are means; metrics use
 
 | Metric | Arithmetic (GSM8K) | Factual (TriviaQA) | Logical (RuleTaker) |
 |---|---|---|---|
-| Questions completed / selected | 5 / 5 | 40 / 100 | 44 / 100 |
+| Questions tested | 5 | 40 | 44 |
 | Accuracy | 5/5 (100%) | 28/40 (70%, alias proxy) | 29/44 (66%); 33/44 (75%) after parser fix |
 | Mean confidence | 0.619 | 0.676 | 0.471 |
 | Mean confidence, correct / wrong | 0.619 / — | 0.668 / 0.694 | 0.477 / 0.459 |

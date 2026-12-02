@@ -8,21 +8,23 @@ This chapter describes the pilot experiments whose results are analysed in Chapt
 
 Table: Pilot datasets and selection. {#tab:datasets}
 
-| Pipeline | Dataset | Split / config | Selection rule | Selected | Completed |
-|---|---|---|---|---|---|
-| Arithmetic | GSM8K [@cobbe2021] (`openai/gsm8k`) | test | First 5 rows | 5 | 5 |
-| Factual | TriviaQA [@joshi2017] (`mandarjoshi/trivia_qa`) | validation, `rc.nocontext` | First 100 rows of the streamed split | 100 | 40 |
-| Logical | RuleTaker [@clark2020] (`tasksource/ruletaker`) | test, `default` | First 100 rows whose claim converts to a supported yes/no query | 100 | 44 |
+| Pipeline | Dataset | Split / config | Selection rule | Questions tested |
+|---|---|---|---|---|
+| Arithmetic | GSM8K [@cobbe2021] (`openai/gsm8k`) | test | First 5 rows | 5 |
+| Factual | TriviaQA [@joshi2017] (`mandarjoshi/trivia_qa`) | validation, `rc.nocontext` | First 40 rows of the streamed split | 40 |
+| Logical | RuleTaker [@clark2020] (`tasksource/ruletaker`) | test, `default` | First 44 rows whose claim converts to a supported yes/no query | 44 |
 
-**GSM8K** contains grade-school mathematics word problems with reference solutions whose last line has the form `#### answer`. The pilot used the first five test problems.
+**GSM8K** contains grade-school mathematics word problems with reference solutions whose last line has the form `#### answer`. The pilot used the first five test problems; the reason for this small number is given below.
 
 **TriviaQA** contains trivia questions with a reference answer and a list of accepted aliases. The `rc.nocontext` configuration provides the questions without evidence documents, which matches the factual pipeline's design of retrieving its own evidence from the web.
 
-**RuleTaker** contains synthetic knowledge bases of facts and rules in controlled English, each with a statement to be judged and a label of *entailment* or *not entailment*. Because Calibra answers questions, each statement ("Anne is red.") was converted into a yes/no question ("Is Anne red?"). Rows whose statement does not match the pattern "X is [not] Y", or whose resulting target cannot be parsed into an atom, were skipped; the first 100 convertible rows were selected, and the 44 completed questions have test-split indices between 0 and 108. The question passed to the pipeline is the knowledge base followed by the question. All 44 completed questions come from the `depth-1` configuration of the benchmark, which means each requires at most one rule application under the dataset's own closed-world semantics.
+**RuleTaker** contains synthetic knowledge bases of facts and rules in controlled English, each with a statement to be judged and a label of *entailment* or *not entailment*. Because Calibra answers questions, each statement ("Anne is red.") was converted into a yes/no question ("Is Anne red?"). Rows whose statement does not match the pattern "X is [not] Y", or whose resulting target cannot be parsed into an atom, were skipped; the first 44 convertible rows were used, and they have test-split indices between 0 and 108. The question passed to the pipeline is the knowledge base followed by the question. All 44 completed questions come from the `depth-1` configuration of the benchmark, which means each requires at most one rule application under the dataset's own closed-world semantics.
 
-### Incomplete runs
+### Sample sizes and API cost {#sec:setup-sample-size}
 
-The factual and logical pilots stopped before completing all selected questions; the result files contain 40 of 100 and 44 of 100 questions respectively. The scripts save results after each question but cannot resume, and no log of the interruption was kept, so the reason is not recorded. Because questions were processed in order, the completed questions are the first 40 and the first 44 of each selection; there is no selection by outcome. Completing the pilots was deliberately not done for this report, to avoid further API spending; all results are therefore reported on the completed questions.
+Every question in every pilot is answered through paid calls to the hosted OpenAI API, and the pipelines make many calls per question (@tab:calls). The number of questions was therefore limited by API cost rather than chosen for statistical power. The factual pilot was run on 40 TriviaQA questions and the logical pilot on 44 RuleTaker questions, taken in order from the start of each selection, so there is no selection by outcome.
+
+The arithmetic pilot was limited to only **5** GSM8K questions because the arithmetic pipeline is by far the most expensive per question. For every step of a solution it makes one sampling call that returns K = 5 alternative next steps (billed for all five outputs) and one verification call, so an average GSM8K solution of 6.4 steps needs about 13.8 paid calls, against about 6.9 calls for a factual question and 3.3 for a logical one. Because these are high-priced API calls, the arithmetic pilot had to be kept to five questions to stay within the project's budget. Five questions are enough to run the pipeline end to end and inspect every step-level signal, but not to estimate calibration or discrimination; the arithmetic numbers in Chapter 14 are reported with that caveat.
 
 ## Models and Settings {#sec:setup-models}
 

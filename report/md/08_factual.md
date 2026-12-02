@@ -8,7 +8,7 @@ The factual pipeline answers open-domain knowledge questions, such as TriviaQA q
 
 ### Generation
 
-The question is answered once at temperature 0 with a dedicated system prompt (`FACTUAL_REASONING_PROMPT`, Appendix C). It asks for a JSON object with a `steps` array and a `final_answer`, and constrains the content of the steps: each step must be "a concise, verifiable factual statement that supports the answer", and instruction-like steps such as "identify", "recall" or "verify" are forbidden. The final answer must answer the question directly and must say plainly if the answer cannot be determined. These constraints exist because a step such as "Identify the creator of The Chipmunks" cannot be verified against evidence, and earlier versions of the pipeline produced many such steps (the TriviaQA pilot shows them; Chapter 14).
+The question is answered once at temperature 0 with a dedicated system prompt (`FACTUAL_REASONING_PROMPT` in `factual/prompts.py`). It asks for a JSON object with a `steps` array and a `final_answer`, and constrains the content of the steps: each step must be "a concise, verifiable factual statement that supports the answer", and instruction-like steps such as "identify", "recall" or "verify" are forbidden. The final answer must answer the question directly and must say plainly if the answer cannot be determined. These constraints exist because a step such as "Identify the creator of The Chipmunks" cannot be verified against evidence, and earlier versions of the pipeline produced many such steps (the TriviaQA pilot shows them; Chapter 14).
 
 When the model returns a final answer, it is appended as an additional step, marked as the *answer step*. The answer step's claims determine the answer confidence, so the confidence describes the answer the user reads and not only its supporting statements.
 
@@ -42,7 +42,7 @@ The first term (coverage) asks how much of the claim the source mentions; the se
 
 ## Source Reliability {#sec:factual-reliability}
 
-Not all evidence is equal: a government statistics page and an anonymous forum post that both "support" a claim should not contribute equally. Every source is therefore assigned a reliability weight by a domain policy (`factual/retrieval/source_reliability.py`). The policy has 22 tiers, from official government sources to user-edited fan wikis (@tab:reliability-tiers, @fig:reliability-tiers); Appendix E lists every named domain.
+Not all evidence is equal: a government statistics page and an anonymous forum post that both "support" a claim should not contribute equally. Every source is therefore assigned a reliability weight by a domain policy (`factual/retrieval/source_reliability.py`). The policy has 22 tiers, from official government sources to user-edited fan wikis (@tab:reliability-tiers, @fig:reliability-tiers); the module lists every named domain.
 
 A source is classified in the following order of precedence:
 

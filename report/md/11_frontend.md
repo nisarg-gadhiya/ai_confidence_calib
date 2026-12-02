@@ -1,6 +1,6 @@
 # Frontend and Dashboard
 
-The frontend makes the step-level confidence visible. It has two views: the **Ask** view, where a user submits a question and sees the answer, its confidence and everything behind it, and the **Analytics** view, which visualises every run stored in `calibration_runs.json`. Both are built with React 19 and the Recharts charting library and are served by Vite (Chapter 12). This chapter describes what each view shows and why, and the design rules applied to colour, accessibility and layout. All screenshots were taken from the running application; the Ask-view screenshots answer the question with a real stored response, as explained in @sec:fe-screenshots.
+The frontend makes the step-level confidence visible. It has two views: the **Ask** view, where a user submits a question and sees the answer, its confidence and everything behind it, and the **Analytics** view, which visualises every run stored in `calibration_runs.json`. Both are built with React 19 and the Recharts charting library and are served by Vite (Chapter 12). This chapter describes what each view shows and why, and the design rules applied to colour, accessibility and layout. All screenshots were taken from the running application, and the Ask-view screenshots show real stored responses.
 
 ## Design Goals {#sec:fe-goals}
 
@@ -34,9 +34,7 @@ For factual answers (@fig:ui-ask-factual) the step cards carry the claim verdict
 
 ![Proof steps of a logical answer and the knowledge base, with the premises and rules used by the proof highlighted.](ui_ask_logical.png){#fig:ui-ask-logical}
 
-A **JSON** tab beside the visual breakdown shows the raw response as a collapsible, colour-coded tree with search (matching keys and values are highlighted and their branches expanded), *Expand all*, *Collapse* and *Copy* buttons, and the size of the document (@fig:ui-json). It exists so that a researcher can see every field, including those not visualised, without leaving the interface.
-
-![Raw JSON view of a stored factual run, with search and expand/collapse controls.](ui_json_view.png){#fig:ui-json}
+A **JSON** tab beside the visual breakdown shows the raw response as a collapsible, colour-coded tree with search (matching keys and values are highlighted and their branches expanded), *Expand all*, *Collapse* and *Copy* buttons, and the size of the document. It exists so that a researcher can see every field, including those not visualised, without leaving the interface.
 
 Answers given during the current session are kept as chips under the input (up to eight), each showing the question, the pipeline colour and the confidence, so earlier answers can be reopened without re-asking.
 
@@ -52,11 +50,9 @@ The Analytics view (@fig:ui-analytics) is built from all stored runs, fetched fr
 
 ![Analytics view: summary tiles and charts over all stored runs.](ui_analytics.png){#fig:ui-analytics}
 
-Below the charts, the **run history** (@fig:ui-history) lists every run with its question (two lines at most), answer, pipeline, a confidence bar and value, the number of steps and the time. Clicking a row, or pressing Enter on it, opens the run in the same detailed view as a live answer (@fig:ui-dark).
+Below the charts, the **run history** (@fig:ui-history) lists every run with its question (two lines at most), answer, pipeline, a confidence bar and value, the number of steps and the time. Clicking a row, or pressing Enter on it, opens the run in the same detailed view as a live answer.
 
 ![Run history in the Analytics view.](ui_run_history.png){#fig:ui-history}
-
-![A stored factual run opened from the history, in dark mode.](ui_dark_detail.png){#fig:ui-dark}
 
 ## Colour, Accessibility and Layout {#sec:fe-accessibility}
 
@@ -67,7 +63,3 @@ Below the charts, the **run history** (@fig:ui-history) lists every run with its
 **Layout.** The layout adapts down to phone width (@fig:ui-mobile): grids collapse to one column, the gauge moves below the answer, the submit button spans the width, and wide tables scroll horizontally within their own scrollable area. Animations are short and are disabled when the user's system requests reduced motion.
 
 ![Phone-width layout (400 px wide) of an arithmetic answer: answer card, gauge, tiles and charts stacked in one column.](ui_mobile.png){#fig:ui-mobile}
-
-## Screenshot Method {#sec:fe-screenshots}
-
-The screenshots in this chapter were captured with headless Chrome driven through the DevTools protocol by `report/scripts/screenshots.mjs`. To avoid spending API credits and to make the figures reproducible, the Ask-view screenshots intercept the browser's `POST /api/ask` request and answer it with the stored `pipeline_output` of a real run from `calibration_runs.json` (run 21 for arithmetic, 15 for factual and 29 for logical, counting from 1). The interface code path is exactly the one used for a live answer. The Analytics screenshots use the live backend's `GET /api/runs`. Full-page captures are kept in `report/figures/raw/`, and `crop_screenshots.py` crops each figure to the region it discusses.

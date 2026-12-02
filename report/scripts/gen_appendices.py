@@ -2,7 +2,7 @@
 
     report/.venv/Scripts/python.exe report/scripts/gen_appendices.py
 
-Writes report/md/AC_prompts.md, AD_sample_outputs.md, AE_reliability_policy.md,
+Writes report/md_omitted/AC_prompts.md, AD_sample_outputs.md, AE_reliability_policy.md,
 AF_project_record.md. Prompts are extracted from the source with `ast`, the
 policy is imported from its module, samples come from stored runs, and the
 project record from git.
@@ -18,7 +18,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-MD = ROOT / "report" / "md"
+MD = ROOT / "report" / "md_omitted"  # kept out of the printed report (page limit)
 
 
 def wrap_block(text: str, width: int = 92) -> str:

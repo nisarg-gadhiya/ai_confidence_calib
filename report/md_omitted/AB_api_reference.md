@@ -47,7 +47,6 @@ The response body depends on the pipeline that answered.
 
 **Logical.** Top-level fields `question`, `final_answer`, `premises` (`premise_id`, `text`), `rules` (`rule_id`, `text`, `antecedents`, `consequents`, `disjunctive`), `steps`, `inconsistency_detected`, `contradictions`, `unsupported_premises`, `predicted_error_step`, `answer_confidence`, `answer_confidence_status` and `calibration_status`. Each step has `step_id`, `text`, `reasoning_operation`, `premises_used`, `rules_used`, `claims`, `consistency_method`, `semantic_entropy` and `sample_count`; each claim's `verification` has `verdict`, `logical_validity_score`, `premises_used`, `rules_used` and `reasoning_operation`.
 
-Appendix D shows a complete response from each pipeline.
 
 Table: Error responses of `POST /api/ask`. {#tab:api-errors}
 

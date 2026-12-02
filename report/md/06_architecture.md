@@ -67,7 +67,7 @@ The second endpoint, `GET /api/runs`, returns the stored records unchanged. It i
 
 The gateway decides which pipeline answers a question. It is implemented as a single LLM call rather than a trained classifier, for two reasons: the three categories are defined by the *primary reasoning operation* a question needs, which is a semantic judgement that surface features capture poorly, and no labelled routing dataset existed at the start of the project.
 
-The classification prompt (reproduced in Appendix C) defines the categories as follows:
+The classification prompt defines the categories as follows:
 
 - **Arithmetic**: the question primarily requires numerical or mathematical calculation (arithmetic, percentages, ratios, equations, word problems).
 - **Logical**: the question primarily requires deduction from statements, conditions or rules supplied in the question itself.
